@@ -63,6 +63,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     {
+      url: `${baseUrl}/hardback/support`,
+      lastModified: new Date(),
+      priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/hardback/privacy`,
+      lastModified: new Date(),
+      priority: 0.3,
+    },
+    {
       url: `${baseUrl}/rolecast/support`,
       lastModified: new Date(),
       priority: 0.3,
