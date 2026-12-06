@@ -1,0 +1,113 @@
+---
+name: "Cassette"
+tagline: "The audiobook player for Audiobookshelf"
+date: "2026-11-20"
+excerpt: "An audiobook player for iPhone, iPad and CarPlay that plays the books on your own Audiobookshelf server. I studied 14 other clients first and built it around what they get wrong: losing your place, signing you out and failing offline. It reached the App Store a week after the first commit."
+icon: "/apps/cassette/icon.png"
+cover: "/apps/cassette/listen.avif"
+hero: ["/apps/cassette/listen.avif", "/apps/cassette/library.avif"]
+platforms: ["iPhone", "iPad", "CarPlay"]
+tags: ["Swift", "SwiftUI", "AVFoundation", "App design"]
+appStoreUrl: "https://apps.apple.com/app/cassette-for-audiobookshelf/id6834715064"
+supportUrl: "/cassette/support"
+privacyUrl: "/cassette/privacy"
+published: true
+---
+
+<Stats>
+  <Stat value="7" label="Days from first commit to the App Store" />
+  <Stat value="14" label="Audiobookshelf apps studied first" />
+  <Stat value="563" label="Automated tests" />
+  <Stat value="0" label="Third-party dependencies" />
+</Stats>
+
+<Kicker>The problem</Kicker>
+
+## Your audiobooks, your server, your place lost
+
+Audiobookshelf is a free, open-source server for your own audiobook collection. Plenty of apps play from it, many of them free and full of features, so Cassette was never going to win on feature count.
+
+Instead I started by going through 14 of those apps, their issue trackers and what the community asks for. The same complaints came up again and again. The top one, across ShelfPlayer, Plappa and the official app, was losing your place. Others signed people out, or fired so many requests at once that their own server's security software banned them. Some got stuck offline. And 13 of the 14 had CarPlay, but the official app didn't.
+
+Cassette is built around four promises that answer them: never lose your place, never sign you out, work offline, and look like it belongs on the phone.
+
+<Kicker>Progress</Kicker>
+
+## Never lose your place
+
+Cassette tells the server where you are every 15 seconds while you listen, and at every pause, seek, chapter skip, speed change and trip to the background. In Low Power Mode it waits 60 seconds between reports instead. A jump to 0:00 from AirPlay or a reload is ignored, which guards against the progress-reset bugs other clients have shipped.
+
+If the server restarts and forgets the listening session, Cassette carries on with a local session under the same ID and uploads it later. When two devices disagree, the newer change wins, judged with a clock offset taken from the server's own responses. If another device moves your place, a banner says where you were moved to and from which device, with a button to go back.
+
+Audiobookshelf mixes seconds and milliseconds across its API, and mixing them up was the most common bug I found in its clients. Cassette gives the server's timestamps a type of their own, so the two can't be confused.
+
+<Split>
+  <Copy>
+
+<Kicker>Staying signed in</Kicker>
+
+## One refresh, however many requests
+
+When a sign-in token expires, every request in flight fails at once. Apps that refresh the token for each one hit the server's limit of 40 sign-ins in ten minutes, and some ShelfPlayer users were banned by their own Fail2ban.
+
+Cassette refreshes once. Every request waits on that one refresh and replays once, and no more than five run at a time. Audio streams through the server's session URLs rather than URLs carrying a token, so a token that expires an hour into a chapter can't stop the book.
+
+  </Copy>
+  <Pair>
+    <Phone src="/apps/cassette/book.avif" alt="City of Last Chances' page in Cassette, in the colours of its cover, with its author, narrator, a Play button and its chapters" />
+    <Phone src="/apps/cassette/downloads.avif" alt="Cassette's Downloads tab: eight books, 1.15 GB" />
+  </Pair>
+</Split>
+
+<Kicker>Offline</Kicker>
+
+## Downloads that survive a relaunch
+
+Downloads are free, as they should be: putting them behind a paywall was the pattern people hated most. Each track downloads in the background with a token fetched just before it starts, and carries on if the app is closed. Downloaded books start straight away, without waiting for the server.
+
+Whether Cassette is offline comes from the phone's network state and a ping to the server, never from a single failed request. Deciding from failed requests is how ShelfPlayer got stuck offline.
+
+<Kicker>Listening</Kicker>
+
+## A player for 20-hour books
+
+Some of the lessons came from my own Rolecast. Its sleep timer kept counting through a pause, so stopping to take a call could find the timer already spent. Cassette's counts only while the book plays. Over the last ten seconds the volume fades on a smoothstep curve, so the last words trail off rather than cut, and it can stop at the end of a chapter instead.
+
+Rolecast rewinds a flat five seconds after a long pause. Cassette's smart rewind grows with how long you were away: nothing after ten seconds, a few seconds after five minutes, up to 15 seconds after an hour. What you forget grows quickly at first and then levels off, so the curve follows a logarithm.
+
+Books made of many files play through one queue, so a book in 27 files sounds like one. Chapter data from the server can have gaps and overlaps, so Cassette tidies the chapters until they cover the book end to end.
+
+<Phones>
+  <Phone src="/apps/cassette/player.avif" alt="Cassette's player: Legends & Lattes, paused in chapter 13, with 3h 33m left" caption="The player" />
+  <Phone src="/apps/cassette/sleep.avif" alt="Cassette's sleep timer at 9:31, pausing at the end of the chapter, with options from 5 to 60 minutes" caption="A sleep timer that fades" />
+  <Phone src="/apps/cassette/stats.avif" alt="Cassette's Stats: time listened this week, month and year, and a 15-day streak" caption="How you listen" />
+</Phones>
+
+<Kicker>Design</Kicker>
+
+## The cover carries the colour
+
+Cassette follows the style I set for Rolecast: the artwork supplies the colour and the app stays neutral. The surfaces are tinted from one copper hue, like the cream of a paperback's pages by day and a warm ink by night, never flat white or black. Only the selected tab takes the copper.
+
+The Listen tab opens on the book you're in the middle of, its cover filling the top of the screen and fading into a blurred copy of itself. An earlier version faded covers into the page, which went through a milky grey and made the foot of every dark cover look dirty. Fading into its own colours never greys, in light or dark mode. Shelves sit on a sheet that slides up over the cover.
+
+Print covers are taller than an audiobook's square. Cropping one cuts off its title or author, so Cassette shows it whole over a blurred copy of itself. Liquid Glass is only for what floats: the tab bar, the mini player and the player's controls.
+
+<Phone src="/apps/cassette/appearance.avif" alt="Cassette's Appearance settings: light, dark or system, eight theme colours and a grid of app icons including pride flags" caption="Eight colours, and icons to match" />
+
+<Kicker>Shipping</Kicker>
+
+## From first commit to the App Store in a week
+
+The first commit was on 13 November 2026 and Cassette was on the App Store on 20 November. It speaks English, French, Spanish, Italian and German, has CarPlay, widgets and a Live Activity for the sleep timer, and has no third-party code. The App Store images come from one script that drives the simulators against a demo library and composes the finished images.
+
+Cassette talks only to your server. It has no analytics, tracking or adverts, and its App Store privacy label says "Data Not Collected". It's free, with a tip jar that unlocks nothing.
+
+<StoreShots>
+  <StoreShot src="/apps/cassette/store-1.avif" alt="App Store image: Your audiobooks, your server, over the player" />
+  <StoreShot src="/apps/cassette/store-2.avif" alt="App Store image: Pick up where you left off, over the Listen tab" />
+  <StoreShot src="/apps/cassette/store-3.avif" alt="App Store image: Every book, in full detail" />
+  <StoreShot src="/apps/cassette/store-4.avif" alt="App Store image: Drift off with a sleep timer" />
+  <StoreShot src="/apps/cassette/store-5.avif" alt="App Store image: Listen offline, anywhere, over Downloads" />
+  <StoreShot src="/apps/cassette/store-7.avif" alt="App Store image: See how you listen, over Stats" />
+</StoreShots>

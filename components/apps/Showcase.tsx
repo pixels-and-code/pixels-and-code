@@ -14,7 +14,8 @@ interface ShotProps {
   className?: string;
 }
 
-/** A phone screenshot in a plain black frame: iPhone (460 × 1000), or Android (460 × 1026). */
+/** A phone screenshot in a plain black frame: iPhone (460 × 1000), or Android (460 × 1026). The file can be
+ * any multiple of that shape: 920 × 2000 stays sharp at the 300 px a phone is shown at on a 2× screen. */
 export function Phone({ src, alt, caption, priority, className = "", android = false }: ShotProps & { android?: boolean }) {
   return (
     <figure className={`mx-auto w-full max-w-[300px] ${className}`.trim()}>
@@ -50,6 +51,35 @@ export function Tablet({ src, alt, caption }: ShotProps) {
       </div>
       {caption && <Caption>{caption}</Caption>}
     </figure>
+  );
+}
+
+/** An iPad screenshot (1500 × 2000, portrait) in a plain black frame, for a Tablets row. The bezel is
+ * the landscape one's width, so the two read as the same device. */
+export function TabletPortrait({ src, alt, caption }: ShotProps) {
+  return (
+    <figure>
+      <div className="rounded-[4.5%/3.4%] bg-[#0b0b0b] p-[1.9%] ring-1 ring-line">
+        <Image
+          src={src}
+          alt={alt}
+          width={1500}
+          height={2000}
+          sizes="(min-width: 1152px) 540px, 45vw"
+          className="h-auto w-full rounded-[2.9%/2.2%]"
+        />
+      </div>
+      {caption && <Caption>{caption}</Caption>}
+    </figure>
+  );
+}
+
+/** Two portrait iPads side by side, the second set lower, as a Pair does with phones. */
+export function Tablets({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="my-16 grid grid-cols-2 items-start gap-4 md:gap-10 [&>figure:last-child]:mt-16">
+      {children}
+    </div>
   );
 }
 
@@ -196,6 +226,29 @@ export function FeedTitle({
   );
 }
 
+/** Numbered findings in a card: a short claim each, with a line of detail under it. */
+export function Notes({ children, title }: { children: React.ReactNode; title: string }) {
+  return (
+    <figure className={`my-12 rounded border border-line bg-card p-6 md:p-8 ${prose}`}>
+      <figcaption className="mb-5 font-mono text-[12px] uppercase tracking-mono text-muted">{title}</figcaption>
+      <ol className="flex flex-col divide-y divide-line [counter-reset:note]" role="list">
+        {children}
+      </ol>
+    </figure>
+  );
+}
+
+export function Note({ children, detail }: { children: React.ReactNode; detail: string }) {
+  return (
+    <li className="flex gap-4 py-4 [counter-increment:note] first:pt-0 last:pb-0 before:w-6 before:shrink-0 before:pt-[3px] before:font-mono before:text-[13px] before:text-accent before:content-[counter(note,decimal-leading-zero)]">
+      <div>
+        <p className="text-[16px] leading-[1.5] text-ink">{children}</p>
+        <p className="mt-1 text-[14px] leading-[1.6] text-muted">{detail}</p>
+      </div>
+    </li>
+  );
+}
+
 /** The App Store images, small, in a strip. */
 export function StoreShots({ children }: { children: React.ReactNode }) {
   return <div className="my-16 grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">{children}</div>;
@@ -255,6 +308,8 @@ export const appComponents: Record<string, React.ComponentType<any>> = {
   Phones,
   Pair,
   Tablet,
+  TabletPortrait,
+  Tablets,
   Split,
   Copy,
   Kicker,
@@ -264,6 +319,8 @@ export const appComponents: Record<string, React.ComponentType<any>> = {
   Signal,
   FeedTitles,
   FeedTitle,
+  Notes,
+  Note,
   StoreShots,
   StoreShot,
 };
