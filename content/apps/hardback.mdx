@@ -2,7 +2,7 @@
 name: "Hardback"
 tagline: "The ebook reader for Grimmory"
 date: "2026-12-06"
-excerpt: "A native reader for iPhone and iPad that opens the books on your own Grimmory server and keeps your place in step with Grimmory's web reader. I built it on Cassette's foundations, designed it around real bookshelves, and had it in App Review the day after I started."
+excerpt: "A native reader for iPhone and iPad that opens the books on your own Grimmory server and keeps your place in step with Grimmory's web reader. I designed it around real bookshelves and a page set like a printed one."
 icon: "/apps/hardback/icon.png"
 cover: "/apps/hardback/read.avif"
 hero: ["/apps/hardback/read.avif", "/apps/hardback/reader.avif"]
@@ -15,7 +15,7 @@ published: true
 ---
 
 <Stats>
-  <Stat value="1" label="Day from an empty folder to App Review" />
+  <Stat value="5" label="Languages" />
   <Stat value="14" label="Server quirks found and documented" />
   <Stat value="78" label="Automated tests" />
   <Stat value="0" label="Third-party dependencies" />
@@ -29,15 +29,15 @@ Grimmory is a self-hosted library for ebooks, a community fork of BookLore. It k
 
 Hardback puts that library on your iPhone and iPad, in an app made for reading. Your place stays in step with Grimmory's own reader, so you can read a chapter in the browser at your desk and carry on from the same sentence on the sofa.
 
-Grimmory is the open-source project's name, and an app called Grimmory would read as the official one. So I named it after a format, as Cassette is: it's "Hardback for Grimmory" on the App Store.
+Grimmory is the open-source project's name, and an app called Grimmory would read as the official one. So I named it after a format: it's "Hardback for Grimmory" on the App Store.
 
 <Kicker>Design</Kicker>
 
 ## Real books on a real shelf
 
-Hardback starts from Cassette: the same structure, the same restraint, and colour that comes from the covers rather than the app. Cassette's copper becomes bookcloth green, chosen to sit well clear of it so the two apps don't look like one on a home screen.
+Hardback's colour comes from the covers rather than the app. Its pages are tinted from one hue, bookcloth green unless you pick another, never flat white or black, and the hue itself is kept for the tab bar, switches and links.
 
-Cassette's covers are square, because audiobook covers are. Book covers aren't, and a grid of squares would crop every one. So each cover keeps its own shape, standing at the bottom of a tall box like a book on a shelf, and nothing moves when a cover loads.
+Book covers aren't square, and a grid of squares would crop every one. So each cover keeps its own shape, standing at the bottom of a tall box like a book on a shelf, and nothing moves when a cover loads.
 
 Every row of books sits on a ledge. Each cover gets a crease where the spine would be, a hairline edge and two soft shadows: no 3D and no wood grain, a modern shelf. Books with no cover are typeset in serif, so a shelf of unscanned books still looks like books, and a series stands as a fan of its volumes.
 
@@ -129,7 +129,7 @@ The longest test makes 70 random moves on each of three books: swipes, taps, sty
 
 ## From simulator to the App Store
 
-The App Store images are made by script, adapted from Cassette's: it drives the app on iPhone and iPad simulators, gives each screen a different theme colour, and composes the finished images. Hardback speaks English, French, Spanish, Italian and German, and has no third-party code.
+The App Store images are made by script: it drives the app on iPhone and iPad simulators, gives each screen a different theme colour, and composes the finished images. Hardback speaks English, French, Spanish, Italian and German, and has no third-party code.
 
 Your books and your reading stay between Hardback and your server: no analytics, no tracking, no adverts, and "Data Not Collected" on its App Store privacy label. It's free, and the tip jar unlocks nothing.
 
