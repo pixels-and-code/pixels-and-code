@@ -19,10 +19,27 @@ export const metadata: Metadata = {
 
 const workHistory = [
   {
+    id: "reapit",
+    company: "Reapit",
+    role: "Staff Design Engineering Consultant",
+    period: "Aug 2026 - Present",
+    summary:
+      "Brought in to keep design quality high as teams rebuild Reapit's CRM from a desktop application to the cloud, building at pace with Claude.",
+    bullets: [
+      "Aligned features across teams with Elements, Reapit's bespoke React design system",
+      "Introduced deliberate deviations from Elements where the UK product needs them",
+      "Kept the UX focused on core user needs, so the CRM stays simple to use for small businesses through to enterprise",
+      "Created and maintain a Claude design skill that catches unplanned design drift and design debt",
+      "Upskilled the team in UX and UI design",
+    ],
+    tags: ["Design Systems", "React", "UX Design", "Claude Code"],
+    contract: true,
+  },
+  {
     id: "kerv-digital",
     company: "Kerv Digital",
     role: "Tech Lead / Frontend Architect",
-    period: "Mar 2026 - Present",
+    period: "Mar 2026 - Aug 2026",
     summary:
       "Brought in to lead the rearchitecture of shared frontend foundations used across HMRC delivery teams.",
     bullets: [
