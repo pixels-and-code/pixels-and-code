@@ -9,6 +9,11 @@ const services = [
       "Production React and React Native applications built for performance and maintainability.",
   },
   {
+    title: "UX Design",
+    description:
+      "User research, prototyping, and interface design that keep complex products simple to use.",
+  },
+  {
     title: "Design Systems",
     description:
       "Scalable component libraries from strategy through adoption. Architecture, accessibility, and team enablement.",
