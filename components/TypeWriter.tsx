@@ -4,6 +4,7 @@ import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
 const phrases = [
+  "& UX design",
   "& design systems",
   "& technical leadership",
   "& performance",
