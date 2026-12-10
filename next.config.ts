@@ -54,6 +54,11 @@ const nextConfig: NextConfig = {
         destination: "/icon",
         permanent: true,
       },
+      {
+        source: "/blog",
+        destination: "/writing",
+        permanent: true,
+      },
     ];
   },
 };

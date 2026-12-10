@@ -50,10 +50,10 @@ export default async function BlogPostPage({ params }: Props) {
       <Container size="sm">
         <ScrollFadeIn>
           <Link
-            href="/blog"
+            href="/writing"
             className="font-mono text-[13px] uppercase tracking-mono text-muted transition-colors hover:text-accent"
           >
-            ← Back to blog
+            ← Back to writing
           </Link>
 
           <h1 className="mt-8 font-display text-[clamp(2.2rem,5vw,4rem)] uppercase leading-[0.98] tracking-display text-ink">

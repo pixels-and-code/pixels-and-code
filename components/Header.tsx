@@ -9,7 +9,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/work", label: "Work" },
   { href: "/apps", label: "Apps" },
-  { href: "/blog", label: "Blog" },
+  { href: "/writing", label: "Writing", also: ["/blog"] },
 ];
 
 export function Header() {
@@ -72,8 +72,12 @@ export function Header() {
     menuButtonRef.current?.focus();
   }, []);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+  const matches = (href: string) =>
+    pathname === href || pathname.startsWith(href + "/");
+
+  // Blog posts live under /blog but belong to the Writing section
+  const isActive = (href: string, also: string[] = []) =>
+    href === "/" ? pathname === "/" : [href, ...also].some(matches);
 
   return (
     <header
@@ -91,9 +95,9 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              aria-current={isActive(link.href) ? "page" : undefined}
+              aria-current={isActive(link.href, link.also) ? "page" : undefined}
               className={`px-3.5 py-2 font-mono text-[13px] uppercase tracking-mono transition-colors hover:text-accent ${
-                isActive(link.href) ? "text-accent" : "text-muted"
+                isActive(link.href, link.also) ? "text-accent" : "text-muted"
               }`}
             >
               {link.label}
@@ -144,9 +148,9 @@ export function Header() {
                     ref={index === 0 ? firstMenuItemRef : undefined}
                     href={link.href}
                     onClick={closeMenu}
-                    aria-current={isActive(link.href) ? "page" : undefined}
+                    aria-current={isActive(link.href, link.also) ? "page" : undefined}
                     className={`block py-3.5 font-mono text-[13px] uppercase tracking-mono ${
-                      isActive(link.href) ? "text-accent" : "text-muted"
+                      isActive(link.href, link.also) ? "text-accent" : "text-muted"
                     }`}
                   >
                     {link.label}
